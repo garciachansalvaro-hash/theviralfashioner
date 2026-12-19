@@ -1,0 +1,41 @@
+name: Actualizar noticias streetwear
+
+on:
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-news-feed
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Ejecutar fetch_news.py
+        run: python fetch_news.py
+
+      - name: Commit y push de news.json si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          if git diff --cached --quiet; then
+            echo "No hay cambios en news.json. Omitiendo commit y push."
+          else
+            git commit -m "chore: actualizar noticias diarias ($(date -u +'%Y-%m-%d'))"
+            git push
+          fi
