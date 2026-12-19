@@ -196,6 +196,9 @@
         <button data-filter="Zapatillas" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500">
           Zapatillas
         </button>
+        <button data-filter="Streetwear" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+          Streetwear
+        </button>
         <button data-filter="Colaboraciones" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500">
           Colaboraciones
         </button>
@@ -513,6 +516,56 @@
     let currentFilter = 'Todas';
     let activeNewsId = null;
 
+    /** Escapar texto para renderizado HTML seguro */
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /** Cargar noticias dinámicamente desde ./news.json?v=timestamp (con NEWS_DATA como respaldo) */
+    async function loadNewsData() {
+      try {
+        const timestamp = Date.now();
+        const response = await fetch(`./news.json?v=${timestamp}`, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`Error HTTP ${response.status} al cargar news.json`);
+        }
+        const data = await response.json();
+        const rawItems = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.news)
+            ? data.news
+            : [];
+
+        if (rawItems.length === 0) {
+          throw new Error('news.json no contiene noticias válidas');
+        }
+
+        newsList = rawItems.map((item, index) => ({
+          id: String(item.id || `news-${index}`),
+          pinnedOrder: item.pinnedOrder ?? null,
+          title: item.title || 'Sin título',
+          category: item.category || 'Streetwear',
+          price: item.price || item.date || 'Actualidad',
+          sku: item.sku || item.source || 'DROP',
+          theme: item.theme || 'lime',
+          image: item.image || FALLBACK_IMAGE,
+          date: item.date || 'Actualizado recientemente',
+          summary: item.summary || '',
+          link: item.link || '',
+          initialCop: typeof item.initialCop === 'number' ? item.initialCop : 24,
+          initialDrop: typeof item.initialDrop === 'number' ? item.initialDrop : 6,
+        }));
+      } catch (error) {
+        console.warn('No se pudo cargar ./news.json, usando NEWS_DATA como respaldo:', error);
+        newsList = [...NEWS_DATA];
+      }
+    }
+
     /** Cargar votos guardados desde localStorage */
     function loadPolls() {
       try {
@@ -551,17 +604,23 @@
       container.innerHTML = pinnedItems
         .map((item) => {
           const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
-          const imgSrc = item.image || FALLBACK_IMAGE;
+          const imgSrc = escapeHtml(item.image || FALLBACK_IMAGE);
+          const safeId = escapeHtml(item.id);
+          const safeTitle = escapeHtml(item.title);
+          const safeCategory = escapeHtml(item.category);
+          const safeSku = escapeHtml(item.sku);
+          const safePrice = escapeHtml(item.price);
+          const safeSummary = escapeHtml(item.summary);
           return `
             <article
-              onclick="openDetail('${item.id}')"
+              onclick="openDetail('${safeId}')"
               class="group relative cursor-pointer rounded-2xl bg-card border border-borderSubtle hover:border-limeAcid/70 overflow-hidden transition duration-200 active:scale-[0.99] flex flex-col sm:flex-row"
             >
               <!-- Foto descriptiva de la noticia -->
               <div class="relative w-full sm:w-44 h-44 sm:h-auto shrink-0 overflow-hidden bg-zinc-900">
                 <img
                   src="${imgSrc}"
-                  alt="${item.title}"
+                  alt="${safeTitle}"
                   loading="lazy"
                   onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
                   class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
@@ -577,17 +636,17 @@
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
                     <p class="text-[10px] font-mono uppercase tracking-widest ${style.tagText}">
-                      ${item.sku ? item.sku + ' • ' : ''}${item.category}
+                      ${safeSku ? safeSku + ' • ' : ''}${safeCategory}
                     </p>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-200 bg-black/50 border border-white/10 px-2.5 py-0.5 rounded-full shrink-0">
-                      ${item.price}
+                      ${safePrice}
                     </span>
                   </div>
                   <h3 class="font-display text-lg sm:text-xl uppercase leading-snug text-white group-hover:text-limeAcid transition">
-                    ${item.title}
+                    ${safeTitle}
                   </h3>
                   <p class="mt-2 text-xs sm:text-sm text-zinc-300/90 line-clamp-2 leading-relaxed">
-                    ${item.summary}
+                    ${safeSummary}
                   </p>
                 </div>
                 <div class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-limeAcid">
@@ -624,10 +683,15 @@
       container.innerHTML = filtered
         .map((item) => {
           const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
-          const imgSrc = item.image || FALLBACK_IMAGE;
+          const imgSrc = escapeHtml(item.image || FALLBACK_IMAGE);
+          const safeId = escapeHtml(item.id);
+          const safeTitle = escapeHtml(item.title);
+          const safeCategory = escapeHtml(item.category);
+          const safeSku = escapeHtml(item.sku || 'DROP');
+          const safePrice = escapeHtml(item.price);
           return `
             <article
-              onclick="openDetail('${item.id}')"
+              onclick="openDetail('${safeId}')"
               class="group cursor-pointer bg-card hover:bg-cardHover border border-borderSubtle hover:border-limeAcid/60 rounded-2xl overflow-hidden flex flex-col justify-between transition duration-200 active:scale-[0.99]"
             >
               <div>
@@ -635,29 +699,29 @@
                 <div class="relative h-40 w-full overflow-hidden bg-zinc-900">
                   <img
                     src="${imgSrc}"
-                    alt="${item.title}"
+                    alt="${safeTitle}"
                     loading="lazy"
                     onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
                     class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-black/30"></div>
                   <span class="absolute top-3 left-3 text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/75 ${style.tagText} border border-white/10 backdrop-blur-sm">
-                    ${item.category}
+                    ${safeCategory}
                   </span>
                 </div>
 
                 <div class="p-4 pb-2">
                   <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-1">
-                    ${item.sku || 'DROP'}
+                    ${safeSku}
                   </p>
                   <h3 class="font-display text-sm sm:text-base uppercase leading-snug text-white group-hover:text-limeAcid transition">
-                    ${item.title}
+                    ${safeTitle}
                   </h3>
                 </div>
               </div>
 
               <div class="px-4 pb-4 pt-3 mt-2 border-t border-borderSubtle/80 flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold text-zinc-300">${item.price}</span>
+                <span class="text-[11px] font-bold text-zinc-300">${safePrice}</span>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-limeAcid bg-limeAcid/10 px-2 py-1 rounded-md">
                   ¿COP/DROP?
                 </span>
@@ -812,11 +876,12 @@
     }
 
     /** Inicialización al cargar el DOM */
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', async () => {
       loadPolls();
+      initFilters();
+      await loadNewsData();
       renderPinned();
       renderFeed();
-      initFilters();
 
       // Eventos del modal de detalle
       document.getElementById('closeDetailModal').addEventListener('click', closeDetail);
