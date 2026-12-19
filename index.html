@@ -233,13 +233,23 @@
   <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
     <div class="animate-modal w-full sm:max-w-lg bg-card border border-borderSubtle rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
       <!-- Cabecera gráfica del modal -->
-      <div id="modalBanner" class="relative h-44 sm:h-48 p-5 flex flex-col justify-between grid-pattern">
+      <div id="modalBanner" class="relative h-56 sm:h-64 p-5 flex flex-col justify-between overflow-hidden bg-black">
+        <!-- Foto descriptiva de la noticia en el modal -->
+        <img
+          id="modalImage"
+          src=""
+          alt=""
+          class="absolute inset-0 w-full h-full object-cover object-center transition duration-500"
+        />
+        <!-- Degradado oscuro para legibilidad -->
+        <div class="absolute inset-0 bg-gradient-to-t from-card via-black/45 to-black/60 pointer-events-none"></div>
+
         <div class="flex items-start justify-between relative z-10">
           <div class="flex flex-wrap gap-2">
-            <span id="modalCategory" class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/70 text-limeAcid border border-limeAcid/40"></span>
-            <span id="modalPinnedBadge" class="hidden text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-limeAcid text-black"></span>
+            <span id="modalCategory" class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/75 text-limeAcid border border-limeAcid/40 backdrop-blur-sm"></span>
+            <span id="modalPinnedBadge" class="hidden text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-limeAcid text-black shadow"></span>
           </div>
-          <button id="closeDetailModal" type="button" class="w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/15 transition" aria-label="Cerrar">
+          <button id="closeDetailModal" type="button" class="w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/15 backdrop-blur-sm transition" aria-label="Cerrar">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -247,10 +257,8 @@
           </button>
         </div>
 
-        <div id="modalGraphicIcon" class="absolute right-4 bottom-2 opacity-90 pointer-events-none"></div>
-
         <div class="relative z-10">
-          <p id="modalSku" class="text-[11px] font-mono font-bold text-white/80 tracking-wider uppercase"></p>
+          <p id="modalSku" class="text-[11px] font-mono font-bold text-limeAcid tracking-wider uppercase drop-shadow"></p>
           <p id="modalPrice" class="font-display text-2xl text-white drop-shadow-md"></p>
         </div>
       </div>
@@ -392,11 +400,14 @@
      * ✏️ ZONA DE EDICIÓN MANUAL (Solo tú en GitHub)
      * Para añadir una noticia nueva, copia un bloque { ... }, pégalo al principio
      * o al final de esta lista y haz "Commit changes" en GitHub.
+     * - image: URL de la foto descriptiva (si falla, se usa un fallback automático).
      * - pinnedOrder: Pon 1, 2 o 3 para que salga en "Fijados de la Semana", o null para el feed normal.
      * - category: "Zapatillas" | "Colaboraciones" | "Nostalgia 2000s"
      * - theme: "obsidian" | "pink" | "amber" | "lime" | "blue"
      * =========================================================================
      */
+    const FALLBACK_IMAGE = 'https://placehold.co/900x600/141417/c6ff00?text=%40theviralfashioner';
+
     const NEWS_DATA = [
       {
         id: 'dr-doom-2026',
@@ -406,6 +417,7 @@
         price: '$240 USD • 18 Dic',
         sku: 'HF0794-003',
         theme: 'obsidian',
+        image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80',
         date: 'Fijado de la semana • Diciembre 2026',
         summary:
           'Salió el 18 de diciembre por $240 USD. Negro mate con Swoosh, cuello y suela en blanco. Regreso tras 10 años coincidiendo con el estreno de Avengers: Doomsday. Ojo al dato: no lleva verde ni logo de Marvel; el apodo viene de los fans desde 2006.',
@@ -421,6 +433,7 @@
         price: '$220 USD • SNKRS',
         sku: 'HV0823-001',
         theme: 'pink',
+        image: 'https://images.unsplash.com/photo-1600269452121-4f2416e55c28?auto=format&fit=crop&w=1000&q=80',
         date: 'Fijado de la semana • Diciembre 2026',
         summary:
           'Exclusiva de mujer, $220 USD en SNKRS. Base de nobuk negro con detalles Rust Pink en red, ojales y mediasuela. Rematada con el Jumpman en blanco y un juego de cordones extra rosas en la caja.',
@@ -436,6 +449,7 @@
         price: 'Drop Dic 2026',
         sku: 'TEKKEN .SWOOSH',
         theme: 'amber',
+        image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=1000&q=80',
         date: 'Fijado de la semana • Diciembre 2026',
         summary:
           'Estampado de leopardo inspirado en King de Tekken 3. Estética retro de consola con acabados low-poly que ya está volviendo locos a los nostálgicos y coleccionistas de Nike .SWOOSH.',
@@ -451,6 +465,7 @@
         price: '$220 USD • Semana actual',
         sku: 'JFG × NB 990V3',
         theme: 'lime',
+        image: 'https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=1000&q=80',
         date: 'Drop reciente • Diciembre 2026',
         summary:
           'Joe Freshgoods vuelve a tocar la silueta 990v3 con un pack sobrio, tonos tierra y materiales premium pensados como uniforme diario. Una de las colaboraciones más comentadas de la semana.',
@@ -466,6 +481,7 @@
         price: '$190 USD • Regreso',
         sku: 'ZOOM FLIGHT 98',
         theme: 'blue',
+        image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=1000&q=80',
         date: 'Drop reciente • Diciembre 2026',
         summary:
           'Para los clásicos del baloncesto y el streetwear noventero/dosmilero: vuelven las míticas "The Glove" con su icónica funda de cremallera y perfil agresivo que no pasa desapercibido.',
@@ -481,6 +497,7 @@
         price: '$110 USD • Drop actual',
         sku: 'UZI × VANS',
         theme: 'pink',
+        image: 'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1000&q=80',
         date: 'Drop reciente • Diciembre 2026',
         summary:
           'La silueta más clásica de Vans pasada por el filtro de Lil Uzi Vert. Detalles llamativos, actitud punk-streetwear y un precio mucho más accesible que la media de drops de la semana.',
@@ -534,41 +551,49 @@
       container.innerHTML = pinnedItems
         .map((item) => {
           const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
+          const imgSrc = item.image || FALLBACK_IMAGE;
           return `
             <article
               onclick="openDetail('${item.id}')"
-              class="group relative cursor-pointer rounded-2xl bg-gradient-to-br ${style.gradient} border border-borderSubtle hover:border-limeAcid/70 p-5 transition duration-200 overflow-hidden grid-pattern active:scale-[0.99]"
+              class="group relative cursor-pointer rounded-2xl bg-card border border-borderSubtle hover:border-limeAcid/70 overflow-hidden transition duration-200 active:scale-[0.99] flex flex-col sm:flex-row"
             >
-              <!-- Etiqueta superior -->
-              <div class="flex items-center justify-between gap-2 mb-3 relative z-10">
-                <span class="inline-flex items-center gap-1.5 bg-limeAcid text-black font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full shadow">
+              <!-- Foto descriptiva de la noticia -->
+              <div class="relative w-full sm:w-44 h-44 sm:h-auto shrink-0 overflow-hidden bg-zinc-900">
+                <img
+                  src="${imgSrc}"
+                  alt="${item.title}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20 sm:bg-gradient-to-r sm:from-transparent sm:to-card/40"></div>
+                <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-limeAcid text-black font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full shadow">
                   FIJADO #${item.pinnedOrder}
-                </span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-300 bg-black/50 border border-white/10 px-2.5 py-1 rounded-full">
-                  ${item.price}
                 </span>
               </div>
 
               <!-- Contenido -->
-              <div class="relative z-10 max-w-[82%] sm:max-w-[76%]">
-                <p class="text-[10px] font-mono uppercase tracking-widest ${style.tagText} mb-1">
-                  ${item.sku ? item.sku + ' • ' : ''}${item.category}
-                </p>
-                <h3 class="font-display text-lg sm:text-xl uppercase leading-snug text-white group-hover:text-limeAcid transition">
-                  ${item.title}
-                </h3>
-                <p class="mt-2 text-xs sm:text-sm text-zinc-300/90 line-clamp-2 leading-relaxed">
-                  ${item.summary}
-                </p>
+              <div class="p-5 flex flex-col justify-between flex-grow bg-gradient-to-br ${style.gradient}">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <p class="text-[10px] font-mono uppercase tracking-widest ${style.tagText}">
+                      ${item.sku ? item.sku + ' • ' : ''}${item.category}
+                    </p>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-200 bg-black/50 border border-white/10 px-2.5 py-0.5 rounded-full shrink-0">
+                      ${item.price}
+                    </span>
+                  </div>
+                  <h3 class="font-display text-lg sm:text-xl uppercase leading-snug text-white group-hover:text-limeAcid transition">
+                    ${item.title}
+                  </h3>
+                  <p class="mt-2 text-xs sm:text-sm text-zinc-300/90 line-clamp-2 leading-relaxed">
+                    ${item.summary}
+                  </p>
+                </div>
                 <div class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-limeAcid">
                   Leer resumen & votar
                   <span class="group-hover:translate-x-1 transition">→</span>
                 </div>
-              </div>
-
-              <!-- Gráfico SVG decorativo -->
-              <div class="absolute -right-4 bottom-2 opacity-60 group-hover:opacity-100 group-hover:-rotate-6 transition duration-300 pointer-events-none">
-                ${getSneakerSVG(item.theme, 'w-32 h-24 sm:w-40 sm:h-28')}
               </div>
             </article>
           `;
@@ -599,31 +624,39 @@
       container.innerHTML = filtered
         .map((item) => {
           const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
+          const imgSrc = item.image || FALLBACK_IMAGE;
           return `
             <article
               onclick="openDetail('${item.id}')"
-              class="group cursor-pointer bg-card hover:bg-cardHover border border-borderSubtle hover:border-limeAcid/60 rounded-2xl p-4 flex flex-col justify-between transition duration-200 active:scale-[0.99]"
+              class="group cursor-pointer bg-card hover:bg-cardHover border border-borderSubtle hover:border-limeAcid/60 rounded-2xl overflow-hidden flex flex-col justify-between transition duration-200 active:scale-[0.99]"
             >
               <div>
-                <!-- Mini cabecera visual -->
-                <div class="relative h-24 rounded-xl bg-gradient-to-br ${style.gradient} grid-pattern mb-3.5 p-3 flex items-start justify-between overflow-hidden border border-white/5">
-                  <span class="relative z-10 text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/70 ${style.tagText} border border-white/10">
+                <!-- Foto descriptiva de la noticia -->
+                <div class="relative h-40 w-full overflow-hidden bg-zinc-900">
+                  <img
+                    src="${imgSrc}"
+                    alt="${item.title}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                    class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-card/90 via-transparent to-black/30"></div>
+                  <span class="absolute top-3 left-3 text-[9px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/75 ${style.tagText} border border-white/10 backdrop-blur-sm">
                     ${item.category}
                   </span>
-                  <div class="absolute right-1 -bottom-2 opacity-85 group-hover:scale-105 group-hover:-rotate-3 transition duration-300 pointer-events-none">
-                    ${getSneakerSVG(item.theme, 'w-24 h-16')}
-                  </div>
                 </div>
 
-                <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-1">
-                  ${item.sku || 'DROP'}
-                </p>
-                <h3 class="font-display text-sm sm:text-base uppercase leading-snug text-white group-hover:text-limeAcid transition">
-                  ${item.title}
-                </h3>
+                <div class="p-4 pb-2">
+                  <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                    ${item.sku || 'DROP'}
+                  </p>
+                  <h3 class="font-display text-sm sm:text-base uppercase leading-snug text-white group-hover:text-limeAcid transition">
+                    ${item.title}
+                  </h3>
+                </div>
               </div>
 
-              <div class="mt-4 pt-3 border-t border-borderSubtle flex items-center justify-between gap-2">
+              <div class="px-4 pb-4 pt-3 mt-2 border-t border-borderSubtle/80 flex items-center justify-between gap-2">
                 <span class="text-[11px] font-bold text-zinc-300">${item.price}</span>
                 <span class="text-[10px] font-extrabold uppercase tracking-wider text-limeAcid bg-limeAcid/10 px-2 py-1 rounded-md">
                   ¿COP/DROP?
@@ -659,10 +692,13 @@
       if (!item) return;
 
       activeNewsId = id;
-      const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
-
-      const banner = document.getElementById('modalBanner');
-      banner.className = `relative h-44 sm:h-48 p-5 flex flex-col justify-between grid-pattern bg-gradient-to-br ${style.gradient}`;
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = item.image || FALLBACK_IMAGE;
+      modalImg.alt = item.title;
+      modalImg.onerror = function () {
+        this.onerror = null;
+        this.src = FALLBACK_IMAGE;
+      };
 
       document.getElementById('modalCategory').textContent = item.category;
       const pinnedBadge = document.getElementById('modalPinnedBadge');
@@ -673,7 +709,6 @@
         pinnedBadge.classList.add('hidden');
       }
 
-      document.getElementById('modalGraphicIcon').innerHTML = getSneakerSVG(item.theme, 'w-36 h-24');
       document.getElementById('modalSku').textContent = item.sku || '';
       document.getElementById('modalPrice').textContent = item.price;
       document.getElementById('modalTitle').textContent = item.title;
