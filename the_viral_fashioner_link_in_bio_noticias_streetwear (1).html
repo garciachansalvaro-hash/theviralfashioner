@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@theviralfashioner | Drops & Noticias Streetwear</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Archivo Black para titulares urbanos -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Archivo Black"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            matte: '#0b0b0c',
+            card: '#141417',
+            cardHover: '#1a1a1f',
+            limeAcid: '#c6ff00',
+            borderSubtle: '#26262b',
+          },
+          animation: {
+            marquee: 'marquee 22s linear infinite',
+            pulseSlow: 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base para asegurar suavidad y estética editorial urbana */
+    html {
+      scroll-behavior: smooth;
+      background-color: #0b0b0c;
+      color: #ffffff;
+    }
+
+    body {
+      background-color: #0b0b0c;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(198, 255, 0, 0.08), transparent 45%),
+        radial-gradient(circle at 100% 40%, rgba(198, 255, 0, 0.03), transparent 35%);
+      overflow-x: hidden;
+    }
+
+    /* Ocultar scrollbar en pestañas horizontales de móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animación sutil para el modal */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalIn 0.22s ease-out forwards;
+    }
+
+    /* Efecto ruido/textura sutil en tarjetas hero */
+    .grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-limeAcid selection:text-black">
+
+  <!-- 1. TICKER HORIZONTAL ANIMADO -->
+  <div class="w-full bg-limeAcid text-black overflow-hidden border-b border-black py-2 select-none sticky top-0 z-40">
+    <div class="flex whitespace-nowrap w-max animate-marquee font-extrabold text-[11px] sm:text-xs tracking-[0.18em] uppercase">
+      <span class="px-4">⚡ ÚLTIMA HORA • DROPS DICIEMBRE 2026 • ACTUALIZADO CADA DÍA • @THEVIRALFASHIONER</span>
+      <span class="px-4">⚡ ÚLTIMA HORA • DROPS DICIEMBRE 2026 • ACTUALIZADO CADA DÍA • @THEVIRALFASHIONER</span>
+      <span class="px-4">⚡ ÚLTIMA HORA • DROPS DICIEMBRE 2026 • ACTUALIZADO CADA DÍA • @THEVIRALFASHIONER</span>
+      <span class="px-4">⚡ ÚLTIMA HORA • DROPS DICIEMBRE 2026 • ACTUALIZADO CADA DÍA • @THEVIRALFASHIONER</span>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL (Enfocado en formato móvil Link-in-bio + expansión elegante en desktop) -->
+  <main class="w-full max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-16 flex-grow">
+
+    <!-- 2. CABECERA DE PERFIL ESTILO LINK-IN-BIO -->
+    <header class="flex flex-col items-center text-center mb-10">
+      <!-- Avatar VF con borde verde neón -->
+      <div class="relative mb-4 group">
+        <div class="absolute -inset-1 rounded-full bg-limeAcid opacity-40 blur-md group-hover:opacity-70 transition duration-300"></div>
+        <div class="relative w-24 h-24 rounded-full bg-black border-[3px] border-limeAcid flex items-center justify-center shadow-2xl">
+          <span class="font-display text-3xl tracking-tighter text-white select-none">VF<span class="text-limeAcid">.</span></span>
+        </div>
+        <!-- Badge de verificación visual -->
+        <span class="absolute bottom-0 right-0 bg-limeAcid text-black rounded-full p-1 border-2 border-matte shadow-lg" title="Cuenta oficial">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </span>
+      </div>
+
+      <!-- Nombre de la cuenta y subtítulo -->
+      <h1 class="font-display text-2xl sm:text-3xl tracking-tight text-white uppercase">
+        @theviralfashioner
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-zinc-300 max-w-md leading-relaxed">
+        Drops, zapatillas y salseo streetwear en 30s <span class="text-limeAcid">⚡</span><br />
+        <span class="text-zinc-400">Sin relleno y cero postureo.</span>
+      </p>
+
+      <!-- Botones principales de acción -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3 w-full">
+        <a
+          href="https://instagram.com/theviralfashioner"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 bg-limeAcid hover:bg-[#d8ff4d] active:scale-[0.98] text-black font-extrabold text-sm uppercase tracking-wider px-8 py-3.5 rounded-xl transition shadow-[0_0_24px_rgba(198,255,0,0.22)]"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          Seguir en Instagram
+        </a>
+      </div>
+
+      <!-- Mini stats -->
+      <div class="mt-6 flex items-center gap-4 text-[11px] uppercase tracking-widest text-zinc-500 font-semibold">
+        <span>3 Reels / Día</span>
+        <span class="w-1 h-1 rounded-full bg-limeAcid"></span>
+        <span>3 Fijados / Domingo</span>
+      </div>
+    </header>
+
+    <!-- 3. SECCIÓN: FIJADOS DE LA SEMANA -->
+    <section class="mb-12" aria-labelledby="pinned-heading">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-limeAcid/10 text-limeAcid border border-limeAcid/30">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
+            </svg>
+          </span>
+          <h2 id="pinned-heading" class="font-display text-lg sm:text-xl uppercase tracking-tight text-white">
+            Fijados de la Semana
+          </h2>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-500 bg-card border border-borderSubtle px-2.5 py-1 rounded-full">
+          Dic 2026
+        </span>
+      </div>
+
+      <!-- Contenedor de las 3 tarjetas fijadas -->
+      <div id="pinnedContainer" class="grid grid-cols-1 gap-4">
+        <!-- Se renderiza dinámicamente con JS -->
+      </div>
+    </section>
+
+    <!-- 4. FEED FILTRABLE DE NOTICIAS Y DROPS RECIENTES -->
+    <section aria-labelledby="feed-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <h2 id="feed-heading" class="font-display text-lg sm:text-xl uppercase tracking-tight text-white flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-limeAcid inline-block animate-pulseSlow"></span>
+          Noticias & Drops
+        </h2>
+        <span id="newsCount" class="text-xs text-zinc-400 font-medium"></span>
+      </div>
+
+      <!-- Pestañas de filtro -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5" role="tablist" aria-label="Filtrar noticias por categoría">
+        <button data-filter="Todas" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-limeAcid text-black border border-limeAcid">
+          Todas
+        </button>
+        <button data-filter="Zapatillas" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+          Zapatillas
+        </button>
+        <button data-filter="Colaboraciones" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+          Colaboraciones
+        </button>
+        <button data-filter="Nostalgia 2000s" class="filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500">
+          Nostalgia 2000s
+        </button>
+      </div>
+
+      <!-- Grid del feed -->
+      <div id="feedContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Se renderiza dinámicamente con JS -->
+      </div>
+
+      <!-- Estado vacío si un filtro no tiene resultados -->
+      <div id="emptyState" class="hidden text-center py-12 bg-card border border-borderSubtle rounded-2xl">
+        <p class="text-zinc-400 text-sm">No hay noticias en esta categoría todavía.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="w-full border-t border-borderSubtle bg-black/50 py-8 px-4 mt-auto">
+    <div class="max-w-2xl mx-auto text-center space-y-2">
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-300">
+        Cada domingo actualizamos los 3 fijados de la semana <span class="text-limeAcid">•</span> @theviralfashioner
+      </p>
+      <p class="text-[11px] text-zinc-600">
+        Portal oficial Link-in-bio • Streetwear News & Drops
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE DE NOTICIA + ENCUESTA ¿COP O DROP? -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="animate-modal w-full sm:max-w-lg bg-card border border-borderSubtle rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <!-- Cabecera gráfica del modal -->
+      <div id="modalBanner" class="relative h-44 sm:h-48 p-5 flex flex-col justify-between grid-pattern">
+        <div class="flex items-start justify-between relative z-10">
+          <div class="flex flex-wrap gap-2">
+            <span id="modalCategory" class="text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-black/70 text-limeAcid border border-limeAcid/40"></span>
+            <span id="modalPinnedBadge" class="hidden text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-limeAcid text-black"></span>
+          </div>
+          <button id="closeDetailModal" type="button" class="w-9 h-9 rounded-full bg-black/70 hover:bg-black text-white flex items-center justify-center border border-white/15 transition" aria-label="Cerrar">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div id="modalGraphicIcon" class="absolute right-4 bottom-2 opacity-90 pointer-events-none"></div>
+
+        <div class="relative z-10">
+          <p id="modalSku" class="text-[11px] font-mono font-bold text-white/80 tracking-wider uppercase"></p>
+          <p id="modalPrice" class="font-display text-2xl text-white drop-shadow-md"></p>
+        </div>
+      </div>
+
+      <!-- Contenido del modal -->
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div>
+          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl uppercase leading-tight text-white"></h3>
+          <p id="modalDate" class="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500"></p>
+        </div>
+
+        <p id="modalSummary" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+
+        <!-- Mini encuesta interactiva ¿COP O DROP? -->
+        <div class="bg-matte border border-borderSubtle rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-sm uppercase tracking-wide text-white">¿COP O DROP?</span>
+            <span id="pollTotalVotes" class="text-[11px] font-semibold text-zinc-400">0 votos</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button id="voteCopBtn" type="button" class="py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider border border-limeAcid/40 bg-limeAcid/10 hover:bg-limeAcid hover:text-black text-limeAcid transition active:scale-[0.97]">
+              🔥 COP
+            </button>
+            <button id="voteDropBtn" type="button" class="py-3 px-4 rounded-xl font-extrabold text-xs uppercase tracking-wider border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 transition active:scale-[0.97]">
+              💀 DROP
+            </button>
+          </div>
+
+          <!-- Barras de porcentaje en vivo -->
+          <div id="pollResults" class="space-y-2 pt-1">
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="text-limeAcid">COP</span>
+                <span id="copPercentText" class="text-white">0%</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="copBar" class="h-full bg-limeAcid rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] font-bold mb-1">
+                <span class="text-zinc-400">DROP</span>
+                <span id="dropPercentText" class="text-white">0%</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="dropBar" class="h-full bg-zinc-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <p id="pollFeedback" class="text-[11px] text-center text-limeAcid font-medium hidden"></p>
+        </div>
+
+        <!-- Enlace externo opcional -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <a
+            id="modalExternalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden flex-1 text-center bg-white hover:bg-zinc-200 text-black font-extrabold text-xs uppercase tracking-wider py-3 px-4 rounded-xl transition"
+          >
+            Ver noticia / Drop ↗
+          </a>
+          <button
+            id="modalShareBtn"
+            type="button"
+            class="flex-1 bg-cardHover hover:bg-zinc-800 border border-borderSubtle text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-xl transition"
+          >
+            Copiar info para IG
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIÓN (sin usar alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden bg-limeAcid text-black font-extrabold text-xs uppercase tracking-wider px-5 py-3 rounded-full shadow-2xl"></div>
+
+  <script>
+    /**
+     * Clave de almacenamiento local para persistir únicamente los votos de las encuestas
+     */
+    const STORAGE_KEY_POLLS = 'vf_streetwear_polls_v1';
+
+    /**
+     * Paletas de estilo urbano para las tarjetas (sin depender de imágenes externas)
+     */
+    const THEME_STYLES = {
+      obsidian: {
+        gradient: 'from-zinc-900 via-zinc-800 to-black',
+        stroke: '#ffffff',
+        accent: '#e4e4e7',
+        tagText: 'text-zinc-200',
+      },
+      pink: {
+        gradient: 'from-pink-950 via-rose-900/70 to-zinc-950',
+        stroke: '#ff7eb6',
+        accent: '#ff4d94',
+        tagText: 'text-pink-300',
+      },
+      amber: {
+        gradient: 'from-amber-950 via-yellow-900/60 to-zinc-950',
+        stroke: '#fbbf24',
+        accent: '#f59e0b',
+        tagText: 'text-amber-300',
+      },
+      lime: {
+        gradient: 'from-lime-950 via-emerald-950/60 to-zinc-950',
+        stroke: '#c6ff00',
+        accent: '#c6ff00',
+        tagText: 'text-limeAcid',
+      },
+      blue: {
+        gradient: 'from-blue-950 via-indigo-950/70 to-zinc-950',
+        stroke: '#60a5fa',
+        accent: '#3b82f6',
+        tagText: 'text-blue-300',
+      },
+    };
+
+    /**
+     * Iconos SVG minimalistas estilo silueta de zapatilla para dar carácter gráfico limpio
+     */
+    function getSneakerSVG(themeKey, sizeClass = 'w-28 h-20') {
+      const color = (THEME_STYLES[themeKey] || THEME_STYLES.lime).stroke;
+      return `
+        <svg class="${sizeClass}" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 46C14 34 22 28 32 28L48 28C54 20 60 16 68 18C74 20 78 28 84 32C94 38 106 40 108 48C109 53 105 56 98 56H18C12 56 10 52 12 46Z" stroke="${color}" stroke-width="3" stroke-linejoin="round" fill="rgba(255,255,255,0.03)"/>
+          <path d="M13 48H107" stroke="${color}" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+          <path d="M52 29L64 38M60 25L70 34" stroke="${color}" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="90" cy="46" r="2.5" fill="${color}"/>
+        </svg>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * ✏️ ZONA DE EDICIÓN MANUAL (Solo tú en GitHub)
+     * Para añadir una noticia nueva, copia un bloque { ... }, pégalo al principio
+     * o al final de esta lista y haz "Commit changes" en GitHub.
+     * - pinnedOrder: Pon 1, 2 o 3 para que salga en "Fijados de la Semana", o null para el feed normal.
+     * - category: "Zapatillas" | "Colaboraciones" | "Nostalgia 2000s"
+     * - theme: "obsidian" | "pink" | "amber" | "lime" | "blue"
+     * =========================================================================
+     */
+    const NEWS_DATA = [
+      {
+        id: 'dr-doom-2026',
+        pinnedOrder: 1,
+        title: "Nike Air Foamposite Pro 'Dr. Doom'",
+        category: 'Nostalgia 2000s',
+        price: '$240 USD • 18 Dic',
+        sku: 'HF0794-003',
+        theme: 'obsidian',
+        date: 'Fijado de la semana • Diciembre 2026',
+        summary:
+          'Salió el 18 de diciembre por $240 USD. Negro mate con Swoosh, cuello y suela en blanco. Regreso tras 10 años coincidiendo con el estreno de Avengers: Doomsday. Ojo al dato: no lleva verde ni logo de Marvel; el apodo viene de los fans desde 2006.',
+        link: '',
+        initialCop: 142,
+        initialDrop: 38,
+      },
+      {
+        id: 'aj4-pink-thunder',
+        pinnedOrder: 2,
+        title: "Air Jordan 4 'Pink Thunder'",
+        category: 'Zapatillas',
+        price: '$220 USD • SNKRS',
+        sku: 'HV0823-001',
+        theme: 'pink',
+        date: 'Fijado de la semana • Diciembre 2026',
+        summary:
+          'Exclusiva de mujer, $220 USD en SNKRS. Base de nobuk negro con detalles Rust Pink en red, ojales y mediasuela. Rematada con el Jumpman en blanco y un juego de cordones extra rosas en la caja.',
+        link: '',
+        initialCop: 198,
+        initialDrop: 41,
+      },
+      {
+        id: 'tekken-am1-king',
+        pinnedOrder: 3,
+        title: "Tekken 3 x Nike .SWOOSH Air Max 1 Low Poly 'King'",
+        category: 'Colaboraciones',
+        price: 'Drop Dic 2026',
+        sku: 'TEKKEN .SWOOSH',
+        theme: 'amber',
+        date: 'Fijado de la semana • Diciembre 2026',
+        summary:
+          'Estampado de leopardo inspirado en King de Tekken 3. Estética retro de consola con acabados low-poly que ya está volviendo locos a los nostálgicos y coleccionistas de Nike .SWOOSH.',
+        link: '',
+        initialCop: 165,
+        initialDrop: 29,
+      },
+      {
+        id: 'jfg-nb-990v3',
+        pinnedOrder: null,
+        title: "Joe Freshgoods x New Balance 990v3 'Uniform Clothes'",
+        category: 'Colaboraciones',
+        price: '$220 USD • Semana actual',
+        sku: 'JFG × NB 990V3',
+        theme: 'lime',
+        date: 'Drop reciente • Diciembre 2026',
+        summary:
+          'Joe Freshgoods vuelve a tocar la silueta 990v3 con un pack sobrio, tonos tierra y materiales premium pensados como uniforme diario. Una de las colaboraciones más comentadas de la semana.',
+        link: '',
+        initialCop: 88,
+        initialDrop: 19,
+      },
+      {
+        id: 'nike-the-glove',
+        pinnedOrder: null,
+        title: "Nike Air Zoom Flight 98 'The Glove'",
+        category: 'Nostalgia 2000s',
+        price: '$190 USD • Regreso',
+        sku: 'ZOOM FLIGHT 98',
+        theme: 'blue',
+        date: 'Drop reciente • Diciembre 2026',
+        summary:
+          'Para los clásicos del baloncesto y el streetwear noventero/dosmilero: vuelven las míticas "The Glove" con su icónica funda de cremallera y perfil agresivo que no pasa desapercibido.',
+        link: '',
+        initialCop: 74,
+        initialDrop: 31,
+      },
+      {
+        id: 'uzi-vans-authentic',
+        pinnedOrder: null,
+        title: 'Lil Uzi Vert x Vans Authentic',
+        category: 'Zapatillas',
+        price: '$110 USD • Drop actual',
+        sku: 'UZI × VANS',
+        theme: 'pink',
+        date: 'Drop reciente • Diciembre 2026',
+        summary:
+          'La silueta más clásica de Vans pasada por el filtro de Lil Uzi Vert. Detalles llamativos, actitud punk-streetwear y un precio mucho más accesible que la media de drops de la semana.',
+        link: '',
+        initialCop: 62,
+        initialDrop: 24,
+      },
+    ];
+
+    /** Estado global de la app */
+    let newsList = [...NEWS_DATA];
+    let pollState = {};
+    let currentFilter = 'Todas';
+    let activeNewsId = null;
+
+    /** Cargar votos guardados desde localStorage */
+    function loadPolls() {
+      try {
+        const storedPolls = localStorage.getItem(STORAGE_KEY_POLLS);
+        pollState = storedPolls ? JSON.parse(storedPolls) : {};
+      } catch (e) {
+        pollState = {};
+      }
+    }
+
+    function savePolls() {
+      try {
+        localStorage.setItem(STORAGE_KEY_POLLS, JSON.stringify(pollState));
+      } catch (e) {
+        console.warn('No se pudo guardar el voto en localStorage:', e);
+      }
+    }
+
+    /** Mostrar notificación tipo toast */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    /** Renderizar las 3 tarjetas fijadas de la semana */
+    function renderPinned() {
+      const container = document.getElementById('pinnedContainer');
+      const pinnedItems = newsList
+        .filter((item) => item.pinnedOrder !== null && item.pinnedOrder !== undefined)
+        .sort((a, b) => a.pinnedOrder - b.pinnedOrder);
+
+      container.innerHTML = pinnedItems
+        .map((item) => {
+          const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
+          return `
+            <article
+              onclick="openDetail('${item.id}')"
+              class="group relative cursor-pointer rounded-2xl bg-gradient-to-br ${style.gradient} border border-borderSubtle hover:border-limeAcid/70 p-5 transition duration-200 overflow-hidden grid-pattern active:scale-[0.99]"
+            >
+              <!-- Etiqueta superior -->
+              <div class="flex items-center justify-between gap-2 mb-3 relative z-10">
+                <span class="inline-flex items-center gap-1.5 bg-limeAcid text-black font-extrabold text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full shadow">
+                  FIJADO #${item.pinnedOrder}
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-300 bg-black/50 border border-white/10 px-2.5 py-1 rounded-full">
+                  ${item.price}
+                </span>
+              </div>
+
+              <!-- Contenido -->
+              <div class="relative z-10 max-w-[82%] sm:max-w-[76%]">
+                <p class="text-[10px] font-mono uppercase tracking-widest ${style.tagText} mb-1">
+                  ${item.sku ? item.sku + ' • ' : ''}${item.category}
+                </p>
+                <h3 class="font-display text-lg sm:text-xl uppercase leading-snug text-white group-hover:text-limeAcid transition">
+                  ${item.title}
+                </h3>
+                <p class="mt-2 text-xs sm:text-sm text-zinc-300/90 line-clamp-2 leading-relaxed">
+                  ${item.summary}
+                </p>
+                <div class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-limeAcid">
+                  Leer resumen & votar
+                  <span class="group-hover:translate-x-1 transition">→</span>
+                </div>
+              </div>
+
+              <!-- Gráfico SVG decorativo -->
+              <div class="absolute -right-4 bottom-2 opacity-60 group-hover:opacity-100 group-hover:-rotate-6 transition duration-300 pointer-events-none">
+                ${getSneakerSVG(item.theme, 'w-32 h-24 sm:w-40 sm:h-28')}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /** Renderizar el feed filtrable */
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('newsCount');
+
+      const filtered =
+        currentFilter === 'Todas'
+          ? newsList
+          : newsList.filter((item) => item.category === currentFilter);
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'noticia' : 'noticias'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      container.innerHTML = filtered
+        .map((item) => {
+          const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
+          return `
+            <article
+              onclick="openDetail('${item.id}')"
+              class="group cursor-pointer bg-card hover:bg-cardHover border border-borderSubtle hover:border-limeAcid/60 rounded-2xl p-4 flex flex-col justify-between transition duration-200 active:scale-[0.99]"
+            >
+              <div>
+                <!-- Mini cabecera visual -->
+                <div class="relative h-24 rounded-xl bg-gradient-to-br ${style.gradient} grid-pattern mb-3.5 p-3 flex items-start justify-between overflow-hidden border border-white/5">
+                  <span class="relative z-10 text-[9px] font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-black/70 ${style.tagText} border border-white/10">
+                    ${item.category}
+                  </span>
+                  <div class="absolute right-1 -bottom-2 opacity-85 group-hover:scale-105 group-hover:-rotate-3 transition duration-300 pointer-events-none">
+                    ${getSneakerSVG(item.theme, 'w-24 h-16')}
+                  </div>
+                </div>
+
+                <p class="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 mb-1">
+                  ${item.sku || 'DROP'}
+                </p>
+                <h3 class="font-display text-sm sm:text-base uppercase leading-snug text-white group-hover:text-limeAcid transition">
+                  ${item.title}
+                </h3>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-borderSubtle flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-zinc-300">${item.price}</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-limeAcid bg-limeAcid/10 px-2 py-1 rounded-md">
+                  ¿COP/DROP?
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    /** Actualizar estado visual de las pestañas de filtro */
+    function initFilters() {
+      const tabs = document.querySelectorAll('.filter-tab');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentFilter = tab.dataset.filter;
+          tabs.forEach((t) => {
+            if (t === tab) {
+              t.className = 'filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-limeAcid text-black border border-limeAcid';
+            } else {
+              t.className = 'filter-tab shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-card text-zinc-300 border border-borderSubtle hover:border-zinc-500';
+            }
+          });
+          renderFeed();
+        });
+      });
+    }
+
+    /** Abrir modal de detalle y cargar encuesta */
+    function openDetail(id) {
+      const item = newsList.find((n) => n.id === id);
+      if (!item) return;
+
+      activeNewsId = id;
+      const style = THEME_STYLES[item.theme] || THEME_STYLES.lime;
+
+      const banner = document.getElementById('modalBanner');
+      banner.className = `relative h-44 sm:h-48 p-5 flex flex-col justify-between grid-pattern bg-gradient-to-br ${style.gradient}`;
+
+      document.getElementById('modalCategory').textContent = item.category;
+      const pinnedBadge = document.getElementById('modalPinnedBadge');
+      if (item.pinnedOrder) {
+        pinnedBadge.textContent = `FIJADO #${item.pinnedOrder}`;
+        pinnedBadge.classList.remove('hidden');
+      } else {
+        pinnedBadge.classList.add('hidden');
+      }
+
+      document.getElementById('modalGraphicIcon').innerHTML = getSneakerSVG(item.theme, 'w-36 h-24');
+      document.getElementById('modalSku').textContent = item.sku || '';
+      document.getElementById('modalPrice').textContent = item.price;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalDate').textContent = item.date || 'Actualizado recientemente';
+      document.getElementById('modalSummary').textContent = item.summary;
+
+      const extLink = document.getElementById('modalExternalLink');
+      if (item.link) {
+        extLink.href = item.link;
+        extLink.classList.remove('hidden');
+      } else {
+        extLink.classList.add('hidden');
+      }
+
+      updatePollUI(id, item);
+
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetail() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /** Actualizar barras de porcentaje en la encuesta */
+    function updatePollUI(id, item) {
+      const record = pollState[id] || { cop: item.initialCop || 12, drop: item.initialDrop || 4, userVote: null };
+      const total = record.cop + record.drop;
+      const copPct = total > 0 ? Math.round((record.cop / total) * 100) : 50;
+      const dropPct = total > 0 ? 100 - copPct : 50;
+
+      document.getElementById('pollTotalVotes').textContent = `${total} votos`;
+      document.getElementById('copPercentText').textContent = `${copPct}%`;
+      document.getElementById('dropPercentText').textContent = `${dropPct}%`;
+      document.getElementById('copBar').style.width = `${copPct}%`;
+      document.getElementById('dropBar').style.width = `${dropPct}%`;
+
+      const feedback = document.getElementById('pollFeedback');
+      if (record.userVote) {
+        feedback.textContent = record.userVote === 'cop' ? '¡Has votado COP 🔥! Gracias por participar.' : '¡Has votado DROP 💀! Tu opinión cuenta.';
+        feedback.classList.remove('hidden');
+      } else {
+        feedback.classList.add('hidden');
+      }
+    }
+
+    function castVote(type) {
+      if (!activeNewsId) return;
+      const item = newsList.find((n) => n.id === activeNewsId);
+      if (!item) return;
+
+      const current = pollState[activeNewsId] || {
+        cop: item.initialCop || 12,
+        drop: item.initialDrop || 4,
+        userVote: null,
+      };
+
+      if (current.userVote === type) {
+        showToast('Ya has votado esta opción');
+        return;
+      }
+
+      // Si cambia de voto, restamos el anterior
+      if (current.userVote === 'cop') current.cop = Math.max(0, current.cop - 1);
+      if (current.userVote === 'drop') current.drop = Math.max(0, current.drop - 1);
+
+      if (type === 'cop') current.cop += 1;
+      if (type === 'drop') current.drop += 1;
+      current.userVote = type;
+
+      pollState[activeNewsId] = current;
+      savePolls();
+      updatePollUI(activeNewsId, item);
+      showToast(type === 'cop' ? 'Voto registrado: COP 🔥' : 'Voto registrado: DROP 💀');
+    }
+
+    /** Copiar resumen al portapapeles usando document.execCommand('copy') */
+    function copyNewsForIG() {
+      const item = newsList.find((n) => n.id === activeNewsId);
+      if (!item) return;
+
+      const text = `${item.title} (${item.price})\n${item.summary}\n\nVía @theviralfashioner ⚡`;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado para pegar en Instagram');
+      } catch (e) {
+        showToast('No se pudo copiar el texto');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    /** Inicialización al cargar el DOM */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPolls();
+      renderPinned();
+      renderFeed();
+      initFilters();
+
+      // Eventos del modal de detalle
+      document.getElementById('closeDetailModal').addEventListener('click', closeDetail);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetail();
+      });
+      document.getElementById('voteCopBtn').addEventListener('click', () => castVote('cop'));
+      document.getElementById('voteDropBtn').addEventListener('click', () => castVote('drop'));
+      document.getElementById('modalShareBtn').addEventListener('click', copyNewsForIG);
+
+      // Cerrar modal con Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetail();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
